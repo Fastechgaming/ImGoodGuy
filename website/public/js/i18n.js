@@ -65,6 +65,7 @@ const I18n = (() => {
       "store.alreadyOwned": "You already have this",
       "store.upRank": "Up Rank",
       "store.upRankChoose": "Choose a rank to upgrade from",
+      "store.cancelUpgrade": "Cancel",
       "store.upgradeSummary": "Upgrade {from} → {to}",
       "store.upgradeCaption": "You are upgrading {from} to {to}",
       "store.confirmName": "Name",
@@ -147,6 +148,8 @@ const I18n = (() => {
       "banned.hint": "Currently banned players, most recent first.",
       "banned.unavailable": "⚠️ The banned players list is unavailable right now. Contact support for more info.",
       "banned.empty": "No one is currently banned. 🎉",
+      "banned.searchPlaceholder": "Search player…",
+      "banned.noMatch": "No banned player matches your search.",
       "banned.colPlayer": "Player",
       "banned.colReason": "Reason",
       "banned.colBannedBy": "Banned By",
@@ -161,10 +164,10 @@ const I18n = (() => {
       "games.coins": "Coins",
       "games.topPoints": "Top Points",
       "games.viewFull": "View full",
-      "games.earnedToday": "earned {earned}/{cap} today",
+      "games.earnedToday": "earned {earned} today",
       "games.playsLeft": "{left} of {cap} plays left today",
       "games.noPlaysLeft": "No plays left today",
-      "games.noPlaysLeftToast": "You've used all 3 plays of this game today. Come back after the reset.",
+      "games.noPlaysLeftToast": "You've used all 2 plays of this game today. Come back after the reset.",
       "games.cannotStart": "Can't start this round",
       "games.go": "GO!",
 
@@ -192,8 +195,6 @@ const I18n = (() => {
       "games.welcomeBack": "Welcome back, {name}!",
       "games.points": "Points",
       "games.pointsSub": "Rounds this session",
-      "games.coinsToday": "Coins Today",
-      "games.dailyLimit": "of {cap} daily limit",
       "games.resetsIn": "Resets in {time}",
       "games.leaderboard": "Points Leaderboard",
       "games.leaderboardOpen": "Open Leaderboard",
@@ -207,14 +208,9 @@ const I18n = (() => {
       "games.leaderboardYourRank": "Your rank: #{rank} · {points} points",
       "games.leaderboardUnranked": "Play a round to join the leaderboard.",
       "games.listHeading": "Mini-games",
-      "games.listHint":
-        "3 plays of each game a day, 1–75 Coins a play, up to 1,000 Coins a day total. Resets at midnight (UTC+7).",
+      "games.listHint": "2 plays of each game a day, 1–50 Coins a play. Resets at midnight (UTC+7).",
       "games.play": "Play",
-      "games.todaysReward": "Today's Reward: {earned} / {cap} Coins",
-      "games.dailyComplete": "Daily Reward Complete!",
-      "games.dailyCompleteFull": "Daily Reward Complete! {cap} / {cap} Coins",
-      "games.dailyCompleteNote": "You can keep playing for fun, but won't earn more Coins today.",
-      "games.rewardNote": "Earn up to <strong>1,000 Coins</strong> a day from this game.",
+      "games.rewardNote": "Earn up to <strong>100 Coins</strong> a day from this game.",
       "games.startBtn": "Start",
 
       /* ---- games: in-game HUD ---- */
@@ -327,7 +323,7 @@ const I18n = (() => {
       "nav.games": "🎮 ហ្គេម",
       "nav.store": "💰 ហាង",
       "nav.map": "🗺️ ផែនទី",
-      "nav.banned": "🚫 Banned",
+      "nav.banned": "🚫 ហាមឃាត់",
       "nav.menu": "ម៉ឺនុយ",
       "nav.language": "ភាសា",
       "footer.copy": "© {year} AngkorSMP · Minecraft Server កម្ពុជា 🇰🇭",
@@ -341,7 +337,7 @@ const I18n = (() => {
       "home.storeSub": "Ranks, Coins និងច្រើនទៀត",
       "home.checking": "កំពុងពិនិត្យស្ថានភាព Server…",
       "home.online": "Online — អ្នកលេង {online}/{max} នាក់",
-      "home.offline": "Server Offline",
+      "home.offline": "Server ក្រៅបណ្តាញ",
       "home.statusUnavailable": "មិនអាចពិនិត្យស្ថានភាពបានទេ",
       "home.welcome": "🌿 សូមស្វាគមន៍ 🌿",
       "home.released": "ចេញផ្សាយ",
@@ -367,10 +363,11 @@ const I18n = (() => {
       "store.alreadyOwned": "អ្នកមានរួចហើយ",
       "store.upRank": "ដំឡើង Rank",
       "store.upRankChoose": "ជ្រើសរើស Rank ដើម្បីដំឡើងពី",
+      "store.cancelUpgrade": "បោះបង់",
       "store.upgradeSummary": "ដំឡើងពី {from} → {to}",
       "store.upgradeCaption": "អ្នកកំពុងដំឡើងពី {from} ទៅ {to}",
       "store.confirmName": "ឈ្មោះ",
-      "store.confirmPlatform": "Platform",
+      "store.confirmPlatform": "វេទិកា",
       "store.confirm": "បញ្ជាក់",
       "store.cancel": "បោះបង់",
       "store.changeHint":
@@ -384,7 +381,7 @@ const I18n = (() => {
       "store.infoTitle": "ព័ត៌មានទំនិញ និងវីដេអូ Kit",
       "buy.title": "ទិញ៖ {item}",
       "buy.username": "ឈ្មោះ Minecraft",
-      "buy.edition": "Edition",
+      "buy.edition": "កំណែ",
       "buy.java": "Java",
       "buy.bedrock": "Bedrock",
       "buy.inServerName": "ឈ្មោះក្នុង Server៖ {name}",
@@ -397,7 +394,7 @@ const I18n = (() => {
       "checkout.title": "🌿 បញ្ចប់ការទិញរបស់អ្នក 🌿",
       "checkout.loading": "កំពុងផ្ទុកការបញ្ជាទិញ…",
       "checkout.inServerName": "ឈ្មោះក្នុង Server",
-      "checkout.edition": "Edition",
+      "checkout.edition": "កំណែ",
       "checkout.total": "សរុប",
       "checkout.step1": "១. ស្កេនដើម្បីបង់ប្រាក់",
       "checkout.scanHint": "ស្កេន KHQR នេះជាមួយ App ធនាគារកម្ពុជាណាមួយ ហើយបង់ឲ្យត្រូវ {amount}។",
@@ -445,10 +442,12 @@ const I18n = (() => {
 
       /* ---- banned players ---- */
       "banned.title": "🌿 អ្នកលេងដែលត្រូវ Ban 🌿",
-      "banned.subtitle": "BANNED",
+      "banned.subtitle": "ហាមឃាត់",
       "banned.hint": "អ្នកលេងដែលកំពុងត្រូវ Ban បច្ចុប្បន្ន បង្ហាញថ្មីៗបំផុតមុន។",
       "banned.unavailable": "⚠️ បញ្ជី Ban មិនអាចប្រើបានពេលនេះទេ។ សូមទាក់ទង Support សម្រាប់ព័ត៌មានបន្ថែម។",
       "banned.empty": "គ្មានអ្នកលេងណាកំពុងត្រូវ Ban ទេពេលនេះ។ 🎉",
+      "banned.searchPlaceholder": "ស្វែងរកអ្នកលេង…",
+      "banned.noMatch": "រកមិនឃើញអ្នកលេងដែលត្រូវនឹងការស្វែងរករបស់អ្នកទេ។",
       "banned.colPlayer": "អ្នកលេង",
       "banned.colReason": "មូលហេតុ",
       "banned.colBannedBy": "Ban ដោយ",
@@ -463,10 +462,10 @@ const I18n = (() => {
       "games.coins": "Coins",
       "games.topPoints": "ពិន្ទុខ្ពស់បំផុត",
       "games.viewFull": "មើលទាំងអស់",
-      "games.earnedToday": "រកបាន {earned}/{cap} ថ្ងៃនេះ",
+      "games.earnedToday": "រកបាន {earned} ថ្ងៃនេះ",
       "games.playsLeft": "នៅសល់ {left} ក្នុងចំណោម {cap} ដងថ្ងៃនេះ",
       "games.noPlaysLeft": "អស់ចំនួនលេងថ្ងៃនេះ",
-      "games.noPlaysLeftToast": "អ្នកបានលេងហ្គេមនេះគ្រប់ ៣ ដងហើយថ្ងៃនេះ។ សូមត្រឡប់មកវិញក្រោយពេលកំណត់ឡើងវិញ។",
+      "games.noPlaysLeftToast": "អ្នកបានលេងហ្គេមនេះគ្រប់ ២ ដងហើយថ្ងៃនេះ។ សូមត្រឡប់មកវិញក្រោយពេលកំណត់ឡើងវិញ។",
       "games.cannotStart": "មិនអាចចាប់ផ្តើមជុំនេះបានទេ",
       "games.go": "ចាប់ផ្តើម!",
 
@@ -494,8 +493,6 @@ const I18n = (() => {
       "games.welcomeBack": "សូមស្វាគមន៍ការត្រឡប់មកវិញ {name}!",
       "games.points": "ពិន្ទុ",
       "games.pointsSub": "ជុំក្នុងវគ្គនេះ",
-      "games.coinsToday": "Coins ថ្ងៃនេះ",
-      "games.dailyLimit": "ក្នុងចំណោម {cap} ក្នុងមួយថ្ងៃ",
       "games.resetsIn": "កំណត់ឡើងវិញក្នុង {time}",
       "games.leaderboard": "តារាងពិន្ទុ",
       "games.leaderboardOpen": "បើកតារាងពិន្ទុ",
@@ -510,13 +507,9 @@ const I18n = (() => {
       "games.leaderboardUnranked": "លេងមួយជុំដើម្បីចូលក្នុងតារាងពិន្ទុ។",
       "games.listHeading": "ហ្គេមតូចៗ",
       "games.listHint":
-        "លេងបាន ៣ ដងក្នុងមួយហ្គេមក្នុងមួយថ្ងៃ, ១–៧៥ Coins ក្នុងមួយដង, រហូតដល់ ១.០០០ Coins ក្នុងមួយថ្ងៃ។ កំណត់ឡើងវិញនៅពាក់កណ្តាលអធ្រាត្រ (UTC+7)។",
+        "លេងបាន ២ ដងក្នុងមួយហ្គេមក្នុងមួយថ្ងៃ, ១–៥០ Coins ក្នុងមួយដង។ កំណត់ឡើងវិញនៅពាក់កណ្តាលអធ្រាត្រ (UTC+7)។",
       "games.play": "លេង",
-      "games.todaysReward": "រង្វាន់ថ្ងៃនេះ៖ {earned} / {cap} Coins",
-      "games.dailyComplete": "រង្វាន់ប្រចាំថ្ងៃពេញហើយ!",
-      "games.dailyCompleteFull": "រង្វាន់ប្រចាំថ្ងៃពេញហើយ! {cap} / {cap} Coins",
-      "games.dailyCompleteNote": "អ្នកអាចបន្តលេងកម្សាន្តបាន ប៉ុន្តែនឹងមិនរក Coins បន្ថែមទៀតថ្ងៃនេះទេ។",
-      "games.rewardNote": "រកបានរហូតដល់ <strong>១.០០០ Coins</strong> ក្នុងមួយថ្ងៃពីហ្គេមនេះ។",
+      "games.rewardNote": "រកបានរហូតដល់ <strong>១០០ Coins</strong> ក្នុងមួយថ្ងៃពីហ្គេមនេះ។",
       "games.startBtn": "ចាប់ផ្តើម",
 
       /* ---- games: in-game HUD ---- */
@@ -535,13 +528,13 @@ const I18n = (() => {
       "hud.level": "កម្រិត",
 
       /* ---- games: the five games ---- */
-      "game.lava.name": "Lava Run",
+      "game.lava.name": "រត់ភ្លើងឡាវ៉ា",
       "game.lava.desc": "ឡើងឲ្យបាន ១០០ម មុនពេល Lava ឡើងមកដល់។ ប្រមូល Diamond តាមផ្លូវ។",
       "game.lava.howto":
         "អូសទៅឆ្វេង-ស្តាំដើម្បីបញ្ជា — តួអង្គលោតដោយស្វ័យប្រវត្តិ។ Diamond +5 · Checkpoint +15 · ដល់គោល +100 បូកមួយពិន្ទុរាល់មួយម៉ែត្រ និងរង្វាន់បន្ថែមបើលឿន។ របារខាងឆ្វេងបង្ហាញគោល ទីតាំងអ្នក និង Lava។",
       "game.lava.hint": "អូសដើម្បីបញ្ជា · 💎 +15 · 🏃 +15 · 🏆 +100",
 
-      "game.breaker.name": "Block Breaker",
+      "game.breaker.name": "អ្នកបំបែកប្លុក",
       "game.breaker.desc": "ទម្លាយតែ Block ដែលបង្ហាញនៅខាងលើ។ ៤ កម្រិត កម្រិតនីមួយៗ ១០ Block។",
       "game.breaker.howto":
         "ទម្លាយ Block គោលដៅ ១០ ដងដើម្បីឆ្លងកម្រិត។ កម្រិតខ្ពស់ផ្តល់ពិន្ទុច្រើនជាង ហើយឆ្លងគ្រប់ ៤ កម្រិតបានរង្វាន់ពេញ។ Block ខុសកាត់ពេល ១ វិនាទី។",
@@ -549,20 +542,20 @@ const I18n = (() => {
       "game.breaker.target": "ទម្លាយ",
       "game.breaker.penalty": "-1វិ",
 
-      "game.dodge.name": "Wind Charge Dodge",
+      "game.dodge.name": "គេចគ្រាប់ខ្យល់",
       "game.dodge.desc": "គេច Wind Charge ប្រមូល Emerald ហើយរស់ឲ្យបានយូរបំផុត។",
       "game.dodge.howto":
         "អូសដើម្បីផ្លាស់ទី (ឬប្រើគ្រាប់ចុចព្រួញ)។ គេចជិត Wind Charge បាន +2 និង Emerald បាន +5។ ប៉ះម្តងគឺចប់។",
       "game.dodge.hint": "អូសដើម្បីផ្លាស់ទី · គេចជិត +2 · Emerald +5",
 
-      "game.rush.name": "Diamond Rush",
+      "game.rush.name": "ប្រណាំងប្រមូលត្បូងពេជ្រ",
       "game.rush.desc": "៣០ វិនាទីដើម្បីជីករករ៉ែឲ្យបានតម្លៃច្រើនបំផុត។ ចុច TNT ម្តងគឺចប់។",
       "game.rush.howto":
         "Coal +1 · Iron +2 · Gold +4 · Diamond +8 · Emerald +12។ TNT បញ្ចប់ជុំភ្លាម ហើយរ៉ែផ្លាស់ទីកាន់តែញឹកញាប់ — មើលឲ្យច្បាស់មុនចុច។",
       "game.rush.hint": "Coal +1 · Iron +2 · Gold +4 · Diamond +8 · Emerald +12 · TNT = ចប់",
       "game.rush.rubble": "ថ្ម",
 
-      "game.tnt.name": "TNT Escape",
+      "game.tnt.name": "រត់គេច TNT",
       "game.tnt.desc": "រស់ឲ្យបាន ៤៥ វិនាទីក្នុងទីលានដែលមាន TNT ធ្លាក់។ កុំឈប់ផ្លាស់ទី។",
       "game.tnt.howto":
         "អូសដើម្បីផ្លាស់ទី (ឬប្រើគ្រាប់ចុចព្រួញ)។ TNT នីមួយៗបង្ហាញរង្វង់ផ្ទុះមុនពេលផ្ទុះ — កុំនៅក្នុងវា។ ឈរជិតៗខាងក្រៅបាន +5 ហើយបាន +3 រាល់មួយវិនាទីដែលរស់។",
@@ -631,7 +624,7 @@ const I18n = (() => {
     }
   }
 
-  let lang = stored() || "en"; // English is the default, as asked
+  let lang = stored() || "km"; // Khmer is the default, as asked
 
   function translate(key, vars) {
     const table = DICT[lang] || DICT.en;

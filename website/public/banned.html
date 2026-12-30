@@ -16,8 +16,8 @@
 <meta property="og:title" content="Banned Players — AngkorSMP" />
 <meta property="og:description" content="See who is currently banned from the AngkorSMP Minecraft server." />
 <meta property="og:image" content="https://www.angkorsmp.com/images/site/og-cover.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image:width" content="1730" />
+<meta property="og:image:height" content="909" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Banned Players — AngkorSMP" />
 <meta name="twitter:description" content="See who is currently banned from the AngkorSMP Minecraft server." />
@@ -72,6 +72,10 @@ try { if (localStorage.getItem("angkorsmp-theme") === "light") document.document
           <span data-i18n="banned.unavailable">⚠️ The banned players list is unavailable right now. Contact support for more info.</span>
         </div>
 
+        <div class="banned-search-wrap">
+          <input type="text" id="banned-search" class="banned-search" data-i18n-placeholder="banned.searchPlaceholder" placeholder="Search player…" autocomplete="off" />
+        </div>
+
         <div class="board-table-wrap">
           <table class="board-table banned-table">
             <thead>
@@ -85,6 +89,12 @@ try { if (localStorage.getItem("angkorsmp-theme") === "light") document.document
             </thead>
             <tbody id="banned-body"></tbody>
           </table>
+        </div>
+
+        <div class="banned-pagination" id="banned-pagination" hidden>
+          <button type="button" id="banned-prev" class="pagination-arrow" aria-label="Previous page">&laquo;</button>
+          <span id="banned-page-label" class="pagination-label"></span>
+          <button type="button" id="banned-next" class="pagination-arrow" aria-label="Next page">&raquo;</button>
         </div>
       </div>
     </section>

@@ -3,10 +3,12 @@ const path = require("path");
 const multer = require("multer");
 const { nanoid } = require("nanoid");
 const store = require("../lib/store");
+const { discountPercent, salePrice } = require("../lib/pricing");
 const { getServerStatus } = require("../lib/minecraft");
 const { normalizeServerName, isValidRawName } = require("../public/js/playername");
 const telegram = require("../telegram/bot");
 const angkorstore = require("../lib/angkorstore");
+const proofCheck = require("../lib/proofCheck");
 const { current: currentAccount, STORE_SCOPE, getRankLadder } = require("./account");
 
 const router = express.Router();
@@ -35,7 +37,9 @@ router.get("/config", (req, res) => {
   res.json({
     serverName: cfg.serverName,
     tagline: cfg.tagline,
+    tagline_km: cfg.tagline_km,
     welcomeMessage: cfg.welcomeMessage,
+    welcomeMessage_km: cfg.welcomeMessage_km,
     logo: cfg.logo,
     logoIcon: cfg.logoIcon || cfg.logo,
     telegramLink: cfg.telegramLink,
@@ -46,6 +50,7 @@ router.get("/config", (req, res) => {
     bedrockPort: cfg.bedrockPort,
     releaseDate: cfg.releaseDate,
     season: cfg.season,
+    season_km: cfg.season_km,
     seasonStartDate: cfg.seasonStartDate,
     mapStartDate: cfg.mapStartDate,
     bluemapUrl: cfg.bluemapUrl,
@@ -66,7 +71,14 @@ router.get("/status", async (req, res) => {
 });
 
 router.get("/items", (req, res) => {
-  res.json(store.getItems());
+  const percent = discountPercent();
+  const catalogue = store.getItems();
+  for (const category of store.CATEGORIES) {
+    catalogue[category] = catalogue[category].map(item => ({
+      ...item, originalPrice: item.price, price: salePrice(item.price, percent), discountPercent: percent,
+    }));
+  }
+  res.json(catalogue);
 });
 
 // Currently-active LiteBans bans, via the plugin. Never an error response -
@@ -156,8 +168,14 @@ router.post("/checkout", async (req, res) => {
       // they asked to buy, just without the discount they no longer qualify for.
     }
 
+    const originalAmount = amount;
+    const percent = discountPercent();
+    amount = salePrice(originalAmount, percent);
+
     const order = {
       id: nanoid(10),
+      originalAmount,
+      discountPercent: percent,
       itemId: item.id,
       itemName: item.name,
       itemImage: item.image,
@@ -180,8 +198,12 @@ router.post("/checkout", async (req, res) => {
   }
 });
 
-// Step 2: customer uploads their payment screenshot. We forward it straight to
-// the admin's Telegram with Accept / Reject buttons.
+// Step 2: customer uploads their payment screenshot. A local, free check
+// (lib/proofCheck.js - OCR + EXIF + dimensions, no paid API) looks it over
+// first: anything it flags goes to the admin's Telegram with the usual
+// Accept / Reject buttons, and anything that looks genuine is delivered
+// immediately with Correct / Wrong buttons sent after the fact instead - see
+// telegram.reviewOrder.
 router.post("/order/:id/proof", (req, res, next) => {
   proofUpload.single("proof")(req, res, async (uploadErr) => {
     if (uploadErr) return res.status(400).json({ error: uploadErr.message });
@@ -196,7 +218,18 @@ router.post("/order/:id/proof", (req, res, next) => {
         submittedAt: Date.now(),
       });
 
-      const sent = await telegram.sendOrderForReview(updated, path.join(PROOF_DIR, req.file.filename));
+      const proofPath = path.join(PROOF_DIR, req.file.filename);
+      let check;
+      try {
+        check = await proofCheck.analyzeProof(proofPath, updated);
+      } catch (err) {
+        // Can't tell if it's genuine - treat that as suspicious rather than
+        // risk auto-delivering on a check that never actually ran.
+        console.error("[order] fraud check failed:", err.message);
+        check = { suspicious: true, reasons: ["The automatic screenshot check failed — needs a manual look."] };
+      }
+
+      const sent = await telegram.reviewOrder(updated, proofPath, check);
       if (!sent.ok) {
         // The order is still recorded, so the owner can find it in the admin
         // panel even when Telegram is misconfigured or down.
